@@ -1,0 +1,36 @@
+diff --git a/src/as22xx_driver_code/as21xx/source/as21xx.c b/src/as22xx_driver_code/as21xx/source/as21xx.c
+index 2b8f53e..cace28d 100644
+--- a/src/as22xx_driver_code/as21xx/source/as21xx.c
++++ b/src/as22xx_driver_code/as21xx/source/as21xx.c
+@@ -1555,7 +1555,8 @@ int aeon_set_trd_swap(struct phy_device *phydev)
+         return 0;
+ }
+ 
+-static int aeon_gen1_match_phy_device(struct phy_device *phydev)
++static int aeon_gen1_match_phy_device(struct phy_device *phydev,
++				      const struct phy_driver *phydrv)
+ {
+ 	u32 phy_id = aeon_gen1_read_pid(phydev);
+ 
+@@ -1568,7 +1569,8 @@ static int aeon_gen1_match_phy_device(struct phy_device *phydev)
+ 	return 1;
+ }
+ 
+-static int aeon_gen2_match_phy_device(struct phy_device *phydev)
++static int aeon_gen2_match_phy_device(struct phy_device *phydev,
++				      const struct phy_driver *phydrv)
+ {
+ 	/* AEONSEMI get pid. */
+ 	u32 phy_id = aeon_gen2_read_pid(phydev);
+diff --git a/src/as22xx_driver_code/as21xx/source/as21xx_bbu_api/as21xx_api.c b/src/as22xx_driver_code/as21xx/source/as21xx_bbu_api/as21xx_api.c
+index 0ca266a..c21635f 100644
+--- a/src/as22xx_driver_code/as21xx/source/as21xx_bbu_api/as21xx_api.c
++++ b/src/as22xx_driver_code/as21xx/source/as21xx_bbu_api/as21xx_api.c
+@@ -24,7 +24,6 @@
+ #include <linux/phy.h>
+ #include <linux/time.h>
+ #include <linux/module.h>
+-#include <../kernel/time/timekeeping.h>
+ #include <linux/timekeeping.h>
+ #include <linux/timex.h>
+ #include <linux/delay.h>

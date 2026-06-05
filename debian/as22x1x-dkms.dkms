@@ -1,0 +1,12 @@
+PACKAGE_NAME="as22x1x-dkms"
+PACKAGE_VERSION="#MODULE_VERSION#"
+CLEAN="make clean"
+MAKE[0]="make -j$(nproc) KVER=${kernelver} KDIR=/lib/modules/${kernelver}/build"
+
+BUILT_MODULE_NAME[0]="aeon_as21xx"
+DEST_MODULE_LOCATION[0]="/updates/dkms"
+
+BUILT_MODULE_NAME[1]="as21xx_bbu_api"
+DEST_MODULE_LOCATION[1]="/updates/dkms"
+
+AUTOINSTALL=yes

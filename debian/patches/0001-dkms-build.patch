@@ -1,0 +1,17 @@
+diff --git a/src/as22xx_driver_code/as21xx/source/Makefile b/src/as22xx_driver_code/as21xx/source/Makefile
+index 8d4cbb1..7bcc20d 100644
+--- a/src/as22xx_driver_code/as21xx/source/Makefile
++++ b/src/as22xx_driver_code/as21xx/source/Makefile
+@@ -6,3 +6,12 @@ aeon_as21xx-objs	:= as21xx.o
+ 
+ obj-m			+= as21xx_bbu_api.o
+ as21xx_bbu_api-objs	:= as21xx_bbu_api/as21xx_debugfs.o as21xx_bbu_api/as21xx_api.o
++
++ifneq ($(KERNELRELEASE),)
++PWD := $(shell pwd)
++
++all:
++	$(MAKE) -C $(KDIR) M=$(PWD) modules
++clean:
++	$(MAKE) -C $(KDIR) M=$(PWD) clean
++endif

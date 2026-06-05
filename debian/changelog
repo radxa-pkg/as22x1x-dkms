@@ -1,4 +1,4 @@
-as22x1x-dkms (0.1.0-1) UNRELEASED; urgency=medium
+as22x1x-dkms (2.4.0-1) UNRELEASED; urgency=medium
 
   * Add initial Debian packaging support
 

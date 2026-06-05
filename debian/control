@@ -9,11 +9,21 @@ Build-Depends: debhelper-compat (= 13),
                lintian,
                dh-exec,
                pandoc,
+               dh-sequence-dkms,
 
 Package: as22x1x-dkms
 Architecture: all
 Section: admin
 Priority: optional
+Depends: as22x1x-firmware,
+         ${misc:Depends},
+Description: Aeonsemi AS22x1x DKMS driver
+ This package provides the Aeonsemi AS22x1x DKMS driver.
+
+Package: as22x1x-firmware
+Architecture: all
+Section: admin
+Priority: optional
 Depends: ${misc:Depends},
-Description: as22x1x-dkms
- This package provides the as22x1x-dkms.
+Description: Aeonsemi AS22x1x firmware
+ This package provides the Aeonsemi AS22x1x firmware.

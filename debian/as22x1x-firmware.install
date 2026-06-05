@@ -1,0 +1,3 @@
+#!/usr/bin/dh-exec
+
+src/as22xx_driver_code/as21xx/firmware lib/
